@@ -9,9 +9,9 @@
     <path d="M67 71h22l27-3" fill="none" stroke="#4a3183" stroke-width="5" stroke-linejoin="round"/>
     <path d="M58 85h26l19 11" fill="none" stroke="#146856" stroke-width="5" stroke-linejoin="round"/>
     <path d="m103 37 13 31-13 28" fill="none" stroke="#17213b" stroke-width="4"/>
-    <circle cx="103" cy="37" r="8" fill="#ff89c2"/>
-    <circle cx="116" cy="68" r="8" fill="#e0c3ff"/>
-    <circle cx="103" cy="96" r="8" fill="#61ffd6"/>
+    <circle cx="103" cy="37" r="8" fill="#ff89c2" stroke="#17213b" stroke-width="2.5"/>
+    <circle cx="116" cy="68" r="8" fill="#e0c3ff" stroke="#17213b" stroke-width="2.5"/>
+    <circle cx="103" cy="96" r="8" fill="#61ffd6" stroke="#17213b" stroke-width="2.5"/>
   </g>
   <g fill="#22203A" stroke="#22203A" stroke-width="32" stroke-linejoin="round" paint-order="stroke fill">
     <path transform="translate(124.000000 73) scale(0.079166667 -0.079166667)" d="M363 697C215 697 69 570 69 341C69 116 181 3 353 3C468 3 559 50 603 161C612 182 602 205 581 213C561 221 537 211 529 191C502 125 453 85 357 85C231 85 148 166 148 341C148 489 239 616 363 616C463 616 501 585 524 530C531 509 554 498 575 506C596 513 606 536 599 557C565 651 496 697 363 697Z"/>
