@@ -9,8 +9,8 @@
     <path d="M67 71h22l27-3" fill="none" stroke="#4a3183" stroke-width="5" stroke-linejoin="round"/>
     <path d="M58 85h26l19 11" fill="none" stroke="#146856" stroke-width="5" stroke-linejoin="round"/>
     <path d="m103 37 13 31-13 28" fill="none" stroke="#17213b" stroke-width="4"/>
-    <circle cx="103" cy="37" r="8" fill="#ff89c2"/>
-    <circle cx="116" cy="68" r="8" fill="#e0c3ff"/>
-    <circle cx="103" cy="96" r="8" fill="#61ffd6"/>
+    <circle cx="103" cy="37" r="8" fill="#ff89c2" stroke="#17213b" stroke-width="2.5"/>
+    <circle cx="116" cy="68" r="8" fill="#e0c3ff" stroke="#17213b" stroke-width="2.5"/>
+    <circle cx="103" cy="96" r="8" fill="#61ffd6" stroke="#17213b" stroke-width="2.5"/>
   </g>
 </svg>
