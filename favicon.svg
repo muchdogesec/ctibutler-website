@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" role="img" aria-labelledby="title">
+  <title id="title">CTI Butler</title>
+  <g transform="translate(0 4)">
+    <rect x="10" y="17" width="65" height="73" rx="8" fill="#388154"/>
+    <rect x="19" y="26" width="65" height="73" rx="8" fill="#5cbd72"/>
+    <rect x="29" y="35" width="65" height="73" rx="8" fill="#d4f790"/>
+    <path d="M41 57h34m-34 14h36m-36 14h30" fill="none" stroke="#17213b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M62 57h21l20-20" fill="none" stroke="#69354f" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M67 71h22l27-3" fill="none" stroke="#4a3183" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M58 85h26l19 11" fill="none" stroke="#146856" stroke-width="5" stroke-linejoin="round"/>
+    <path d="m103 37 13 31-13 28" fill="none" stroke="#17213b" stroke-width="4"/>
+    <circle cx="103" cy="37" r="8" fill="#ff89c2"/>
+    <circle cx="116" cy="68" r="8" fill="#e0c3ff"/>
+    <circle cx="103" cy="96" r="8" fill="#61ffd6"/>
+  </g>
+</svg>

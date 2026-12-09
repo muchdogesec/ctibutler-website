@@ -1,0 +1,88 @@
+{
+  "version": "1.0.0",
+  "release": "https://github.com/muchdogesec/media_kit/releases/tag/v1.0.0",
+  "commit": "ce18557436d85da5efbb33e61667ebc722c4840d",
+  "product": "ctibutler",
+  "assets": {
+    "/assets/images/global/ctibutler-logo-light.png": {
+      "source": "ctibutler/ctibutler-dogesans-light.png",
+      "sha256": "8fb645bd2de3e32f576b1dcbc55d56000f5ae0a6770d81c0f8b0e6a617a227da"
+    },
+    "/assets/images/global/ctibutler-logo-light.svg": {
+      "source": "ctibutler/ctibutler-dogesans-light.svg",
+      "sha256": "9acdc530b4511e41a9bcdc4ff3fb7a109c19e4f5c02519f2ea576ac5f235c47b"
+    },
+    "/assets/images/global/ctibutler-logo.png": {
+      "source": "ctibutler/ctibutler-dogesans-dark.png",
+      "sha256": "e97cbaa3ba131260a6a84d306ae575ea2850c2673986fdc7441d4d9d9e270512"
+    },
+    "/assets/images/global/ctibutler-logo.svg": {
+      "source": "ctibutler/ctibutler-dogesans-dark.svg",
+      "sha256": "67cfc343a79fc0e3f3b945836990027bc88562269f8c618fc1c6c747e4f7f0de"
+    },
+    "/assets/images/icons/apple-touch-icon-114x114.png": {
+      "source": "ctibutler/icons/apple-touch-icon-114x114.png",
+      "sha256": "0849624eb1da1347cdd630249e578ee5ce4241d304e470487897e01090bfa21c"
+    },
+    "/assets/images/icons/apple-touch-icon-120x120.png": {
+      "source": "ctibutler/icons/apple-touch-icon-120x120.png",
+      "sha256": "792fcd8f0eb9a62cfe7c6cf8e049280611d5c2047d9156fb40bdfa5a5e8d19cf"
+    },
+    "/assets/images/icons/apple-touch-icon-144x144.png": {
+      "source": "ctibutler/icons/apple-touch-icon-144x144.png",
+      "sha256": "68c0da4ded7a642a45a3564e8a840f801299bd0caad84077843052188a88aaaf"
+    },
+    "/assets/images/icons/apple-touch-icon-152x152.png": {
+      "source": "ctibutler/icons/apple-touch-icon-152x152.png",
+      "sha256": "93d2d6b4d635a59a2982ba4a53860f27ea2c1ab0ccf6582dba412648e61c275a"
+    },
+    "/assets/images/icons/apple-touch-icon-180x180.png": {
+      "source": "ctibutler/icons/apple-touch-icon-180x180.png",
+      "sha256": "e076d03e468d4ccf2e0f727ec0d582295a79347bdb20c33a45b37a94aae52130"
+    },
+    "/assets/images/icons/apple-touch-icon-32x32.png": {
+      "source": "ctibutler/icons/apple-touch-icon-32x32.png",
+      "sha256": "6031ae6aa7507da3c624105a65dbdd5fe1845d43d0ba83fc05a6a7732a79770d"
+    },
+    "/assets/images/icons/apple-touch-icon-57x57.png": {
+      "source": "ctibutler/icons/apple-touch-icon-57x57.png",
+      "sha256": "225f6492791311bd67ed04c2d3c20f0c71dc4ad2ceea6276c04f6b9b6d80296a"
+    },
+    "/assets/images/icons/apple-touch-icon-72x72.png": {
+      "source": "ctibutler/icons/apple-touch-icon-72x72.png",
+      "sha256": "fdf3d0a37caf612b47ace4577dbb60e77443bc51cfe0e07a4cd1954af5bc84e5"
+    },
+    "/assets/images/icons/apple-touch-icon-76x76.png": {
+      "source": "ctibutler/icons/apple-touch-icon-76x76.png",
+      "sha256": "b4a73405b052581fcb26cef88caad13079bd0d2c405622350c01d382727f55eb"
+    },
+    "/assets/images/icons/apple-touch-icon.png": {
+      "source": "ctibutler/icons/apple-touch-icon.png",
+      "sha256": "e076d03e468d4ccf2e0f727ec0d582295a79347bdb20c33a45b37a94aae52130"
+    },
+    "/assets/images/icons/favicon.ico": {
+      "source": "ctibutler/icons/favicon.ico",
+      "sha256": "e538a15c43ef94559322770c6e85bf123aafbc1854a467118bdd262b202f5e49"
+    },
+    "/assets/images/icons/favicon.png": {
+      "source": "ctibutler/icons/favicon.png",
+      "sha256": "6031ae6aa7507da3c624105a65dbdd5fe1845d43d0ba83fc05a6a7732a79770d"
+    },
+    "/assets/images/icons/siteicon.png": {
+      "source": "ctibutler/icons/siteicon.png",
+      "sha256": "4def390cc12471a873a20b12ce806975cd62f95e443be0b82a6285c8e26bd232"
+    },
+    "/favicon.ico": {
+      "source": "ctibutler/icons/favicon.ico",
+      "sha256": "e538a15c43ef94559322770c6e85bf123aafbc1854a467118bdd262b202f5e49"
+    },
+    "/favicon.png": {
+      "source": "ctibutler/icons/favicon.png",
+      "sha256": "6031ae6aa7507da3c624105a65dbdd5fe1845d43d0ba83fc05a6a7732a79770d"
+    },
+    "/favicon.svg": {
+      "source": "ctibutler/icons/favicon.svg",
+      "sha256": "73edc9cdc53fbf95fecfad2ec07a34f237cc8010475df1bcd951dbebcb8f87e7"
+    }
+  }
+}
