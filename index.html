@@ -4,52 +4,45 @@ description: CTI Context for AI Agents. The most important cyber threat intellig
 image: /assets/images/global/ctibutler-object.png
 author: dogesec
 ---
-<section class="hero">
-	<div class="text-container">
-		<figure class="product-clip" style="max-width: 720px; margin: 0">
-			<video
-				class="autoplay-clip"
-				data-pause-ms="2000"
-				muted
-				playsinline
-				controls
-				preload="metadata"
-				width="720"
-			>
-				<source src="/assets/videos/cti-butler-feature-tour.mp4" type="video/mp4">
-				Sorry, your browser doesn’t support embedded videos.
-			</video>
+<section class="hero homepage-hero">
+	<div class="container homepage-hero-grid">
+		<div>
+			<h1 class="editable">CTI Context for AI Agents</h1>
+			<p class="editable">The most important cyber threat intelligence knowledgebases accessible in a single platform.</p>
+			<div class="homepage-actions">
+				<a class="homepage-primary" href="https://app.ctibutler.com">Start searching <span class="homepage-action-arrow" aria-hidden="true"></span></a>
+				<a class="homepage-demo" href="{{ '/assets/videos/cti-butler-feature-tour.mp4' | relative_url }}" data-product-demo><span class="homepage-action-play" aria-hidden="true"></span> Watch demo</a>
+			</div>
+		</div>
+		<figure class="homepage-hero-preview" data-desktop-video="{{ '/assets/videos/cti-butler-feature-tour.mp4' | relative_url }}" data-video-label="CTI Butler product tour">
+			<picture>
+				<source media="(width &lt; 768px)" srcset="{{ '/assets/images/ctibutler-hero-mobile.webp' | relative_url }}" width="800" height="480">
+				<img src="{{ '/assets/images/ctibutler-tour-poster.webp' | relative_url }}" width="1280" height="606" fetchpriority="high" alt="Search across ATT&amp;CK, CWE and CAPEC from one knowledgebase search.">
+			</picture>
 		</figure>
-		<h1 class="subtext editable">CTI Context for AI Agents</h1>
-		<p class="subtext editable">The most important cyber threat intelligence knowledgebases accessible in a single platform.</p>
-		<div class="cta button" align="center"><a href="https://app.ctibutler.com">Start searching...</a></div>
 	</div>
 </section>
 
-<div class="content">
+<dialog class="product-demo-dialog" aria-labelledby="product-demo-title">
+	<div class="product-demo-header">
+		<h2 id="product-demo-title">CTI Butler product demo</h2>
+		<form method="dialog"><button autofocus>Close</button></form>
+	</div>
+	<video controls playsinline preload="none" width="1280" height="720" aria-label="CTI Butler product demo"></video>
+	<a href="{{ '/assets/videos/cti-butler-feature-tour.mp4' | relative_url }}">Open the video directly</a>
+</dialog>
+
+<div class="content homepage-features">
 
 	<section>
 		<div class="container flex">
 			<div class="text editable">
 				<h3><strong>Every framework, one search</strong></h3>
 				<p>ATT&amp;CK, CAPEC, CWE, ATLAS, D3FEND, DISARM, locations and sectors, linked together and searchable in one place. Annotate reports and map detections in seconds, not hours.</p>
-				<div class="cta button" align="center"><a href="https://app.ctibutler.com">Search the knowledge bases...</a></div>
 			</div>
 			<div class="img-fluid">
-				<figure class="product-clip" style="max-width: 500px; margin: 0">
-				  <video
-				  	class="autoplay-clip"
-				  	data-pause-ms="2000"
-				    muted
-				    playsinline
-				    preload="metadata"
-				    poster="/assets/videos/ctibutler-search.jpg"
-				    width="500"
-				    aria-label="Every framework, one search"
-				  >
-				    <source src="/assets/videos/ctibutler-search.mp4" type="video/mp4">
-				    Sorry, your browser doesn’t support embedded videos.
-				  </video>
+				<figure class="product-clip" data-desktop-video="{{ '/assets/videos/ctibutler-search.mp4' | relative_url }}" data-video-label="Every framework, one search">
+					<img src="{{ '/assets/videos/ctibutler-search.jpg' | relative_url }}" width="1000" height="562" loading="lazy" decoding="async" alt="">
 				</figure>
 			</div>
 		</div>
@@ -60,23 +53,10 @@ author: dogesec
 			<div class="text editable">
 				<h3><strong>Turn small clues into the full picture</strong></h3>
 				<p>Give the CTI Butler Inference Engine the techniques you have seen and it predicts the behaviour most likely to come before and after. Focus your hunts and check your detections cover every stage.</p>
-				<div class="cta button" align="center"><a href="https://app.ctibutler.com">Run a prediction...</a></div>
 			</div>
 			<div class="img-fluid">
-				<figure class="product-clip" style="max-width: 500px; margin: 0">
-				  <video
-				  	class="autoplay-clip"
-				  	data-pause-ms="2000"
-				    muted
-				    playsinline
-				    preload="metadata"
-				    poster="/assets/videos/ctibutler-predict.jpg"
-				    width="500"
-				    aria-label="Turn small clues into the full picture"
-				  >
-				    <source src="/assets/videos/ctibutler-predict.mp4" type="video/mp4">
-				    Sorry, your browser doesn’t support embedded videos.
-				  </video>
+				<figure class="product-clip" data-desktop-video="{{ '/assets/videos/ctibutler-predict.mp4' | relative_url }}" data-video-label="Turn small clues into the full picture">
+					<img src="{{ '/assets/videos/ctibutler-predict.jpg' | relative_url }}" width="1000" height="562" loading="lazy" decoding="async" alt="">
 				</figure>
 			</div>
 		</div>
@@ -87,23 +67,10 @@ author: dogesec
 			<div class="text editable">
 				<h3><strong>See where it shows up in the real world</strong></h3>
 				<p>Find the blog posts, intelligence reports and vulnerabilities linked to any technique, weakness or pattern, so every object comes with real-world context.</p>
-				<div class="cta button" align="center"><a href="https://app.ctibutler.com">Look up an object...</a></div>
 			</div>
 			<div class="img-fluid">
-				<figure class="product-clip" style="max-width: 500px; margin: 0">
-				  <video
-				  	class="autoplay-clip"
-				  	data-pause-ms="2000"
-				    muted
-				    playsinline
-				    preload="metadata"
-				    poster="/assets/videos/ctibutler-context.jpg"
-				    width="500"
-				    aria-label="See where it shows up in the real world"
-				  >
-				    <source src="/assets/videos/ctibutler-context.mp4" type="video/mp4">
-				    Sorry, your browser doesn’t support embedded videos.
-				  </video>
+				<figure class="product-clip" data-desktop-video="{{ '/assets/videos/ctibutler-context.mp4' | relative_url }}" data-video-label="See where it shows up in the real world">
+					<img src="{{ '/assets/videos/ctibutler-context.jpg' | relative_url }}" width="1000" height="562" loading="lazy" decoding="async" alt="">
 				</figure>
 			</div>
 		</div>
@@ -114,23 +81,10 @@ author: dogesec
 			<div class="text editable">
 				<h3><strong>Built for AI agents</strong></h3>
 				<p>Ground your agents in the frameworks analysts trust. Connect Claude, Codex, Cursor or VS Code to CTI Butler over MCP with a single setup prompt, or call the same knowledge from the REST API with your team API key.</p>
-				<div class="cta button" align="center"><a href="https://app.ctibutler.com">Connect your agent...</a></div>
 			</div>
 			<div class="img-fluid">
-				<figure class="product-clip" style="max-width: 500px; margin: 0">
-				  <video
-				  	class="autoplay-clip"
-				  	data-pause-ms="2000"
-				    muted
-				    playsinline
-				    preload="metadata"
-				    poster="/assets/videos/ctibutler-agents.jpg"
-				    width="500"
-				    aria-label="Built for AI agents"
-				  >
-				    <source src="/assets/videos/ctibutler-agents.mp4" type="video/mp4">
-				    Sorry, your browser doesn’t support embedded videos.
-				  </video>
+				<figure class="product-clip" data-desktop-video="{{ '/assets/videos/ctibutler-agents.mp4' | relative_url }}" data-video-label="Built for AI agents">
+					<img src="{{ '/assets/videos/ctibutler-agents.jpg' | relative_url }}" width="1000" height="562" loading="lazy" decoding="async" alt="">
 				</figure>
 			</div>
 		</div>
@@ -141,23 +95,10 @@ author: dogesec
 			<div class="text editable">
 				<h3><strong>Works with the tools you already use</strong></h3>
 				<p>Load the knowledge bases into OpenCTI with the official connector, poll them from any TAXII 2.1 client, script them with the REST API or export STIX 2.1 and ATT&amp;CK Navigator layers.</p>
-				<div class="cta button" align="center"><a href="https://app.ctibutler.com">Start integrating...</a></div>
 			</div>
 			<div class="img-fluid">
-				<figure class="product-clip" style="max-width: 500px; margin: 0">
-				  <video
-				  	class="autoplay-clip"
-				  	data-pause-ms="2000"
-				    muted
-				    playsinline
-				    preload="metadata"
-				    poster="/assets/videos/ctibutler-integrations.jpg"
-				    width="500"
-				    aria-label="Works with the tools you already use"
-				  >
-				    <source src="/assets/videos/ctibutler-integrations.mp4" type="video/mp4">
-				    Sorry, your browser doesn’t support embedded videos.
-				  </video>
+				<figure class="product-clip" data-desktop-video="{{ '/assets/videos/ctibutler-integrations.mp4' | relative_url }}" data-video-label="Works with the tools you already use">
+					<img src="{{ '/assets/videos/ctibutler-integrations.jpg' | relative_url }}" width="1000" height="562" loading="lazy" decoding="async" alt="">
 				</figure>
 			</div>
 		</div>
@@ -168,7 +109,9 @@ author: dogesec
 			<div class="text editable">
 				<h2 class="subtext editable">Used by the world's leading security teams</h2>
 				<p class="subtext editable">Join thousands of security professionals who supercharge their research using CTI Butler.</p>
-				<div class="cta button" align="center"><a href="https://app.ctibutler.com">Sign up for free...</a></div>
+				<div class="homepage-actions">
+					<a class="homepage-primary" href="https://app.ctibutler.com">Open CTI Butler <span class="homepage-action-arrow" aria-hidden="true"></span></a>
+				</div>
 			</div>
 		</div>
 	</section>

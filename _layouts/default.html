@@ -41,7 +41,7 @@
 	<body>
 		<header>
 			<div class="container">
-				<div class="company-name"><a href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/images/global/ctibutler-logo.svg?v=1.1.0" alt="CTI Butler Logo" title="CTI Butler Logo" /></a></div>
+				<div class="company-name"><a href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/images/global/ctibutler-logo.svg?v=1.1.0" alt="CTI Butler home" width="496" height="124" /></a></div>
 				{% include navigation.html %}
 			</div>
 		</header>
@@ -85,12 +85,14 @@
 			function resetDesktopNavState() {
 				if (desktopNavQuery.matches) {
 					document.body.classList.remove("nav-open");
+					navToggle.setAttribute("aria-expanded", "false");
 					closeSubmenus();
 				}
 			}
 
 			navToggle.onclick = function () {
-				document.body.classList.toggle("nav-open");
+				const isOpen = document.body.classList.toggle("nav-open");
+				navToggle.setAttribute("aria-expanded", String(isOpen));
 				return false;
 			};
 			submenuToggles.forEach(function (toggle) {
@@ -116,7 +118,10 @@
 			resetDesktopNavState();
 		</script>
 		<script src="/assets/js/cookieconsent.min.js"></script>
-    	<script src="/assets/js/product-videos.js"></script>
+
+		{% if page.url == "/" %}
+		<script src="{{ '/assets/js/product-videos.js' | relative_url }}"></script>
+		{% endif %}
 
 	</body>
 </html>
