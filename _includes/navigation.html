@@ -1,6 +1,6 @@
 <nav class="site-nav">
-	<a class="nav-toggle" id="open-nav" href="#" aria-label="Open navigation">&#9776;</a>
-	<ul class="main-nav">
+	<a class="nav-toggle" id="open-nav" href="#" aria-label="Menu" aria-expanded="false" aria-controls="nav-list">&#9776;</a>
+	<ul class="main-nav" id="nav-list">
 		{% for link in site.data.navigation %}
 			{% assign is_active = false %}
 			{% if link.link == page.url %}

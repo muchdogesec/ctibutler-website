@@ -1,61 +1,85 @@
-// Grab all videos
-const clips = document.querySelectorAll('.autoplay-clip');
+const demoLink = document.querySelector('[data-product-demo]');
+const demoDialog = document.querySelector('.product-demo-dialog');
 
-// Keep track of user-paused videos
-const pausedByUser = new WeakSet();
+if (demoLink && typeof demoDialog?.showModal === 'function') {
+  const player = demoDialog.querySelector('video');
 
-clips.forEach(v => {
-  v.muted = true;                 // required for autoplay
-  v.removeAttribute('loop');      // we control looping manually
+  demoLink.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
-  // User pause/play detection
-  v.addEventListener('pause', () => {
-    if (!v.ended) pausedByUser.add(v);
+    event.preventDefault();
+    demoDialog.showModal();
+    if (!player.hasAttribute('src')) player.src = demoLink.href;
+    player.play().catch(() => {
+      // Keep the native controls and direct link available if playback fails.
+    });
   });
-  v.addEventListener('play', () => {
-    pausedByUser.delete(v);
-  });
 
-  // Custom loop with pause delay
-  v.addEventListener('ended', () => {
-    const delay = parseInt(v.dataset.pauseMs || '2000', 10);
-    setTimeout(() => {
-      if (pausedByUser.has(v)) return; // don’t override user pause
-      v.currentTime = 0;
-      v.play().catch(() => {});
-    }, delay);
+  demoDialog.addEventListener('close', () => {
+    player.pause();
+    demoLink.focus();
   });
-});
+}
 
-// Play/pause only when in viewport
-const io = new IntersectionObserver(entries => {
-  entries.forEach(({ isIntersecting, target }) => {
-    if (isIntersecting) {
-      if (!pausedByUser.has(target)) {
-        target.play().catch(() => {});
-      }
-    } else {
+const desktopMedia = window.matchMedia('(min-width: 768px)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const desktopFigures = document.querySelectorAll('[data-desktop-video]');
+const desktopPlayers = new Set();
+const autoPlayAttempted = new WeakSet();
+
+const visibleFraction = 0.25;
+const viewportObserver = new IntersectionObserver((entries) => {
+  for (const { target, intersectionRatio } of entries) {
+    if (!desktopMedia.matches || !desktopPlayers.has(target)) continue;
+
+    if (intersectionRatio < visibleFraction) {
       target.pause();
+    } else if (target.paused && !reducedMotion.matches && !autoPlayAttempted.has(target)) {
+      autoPlayAttempted.add(target);
+      target.play().catch(() => {
+        // Some browsers require the visitor to use the native Play control.
+      });
     }
-  });
-}, {
-  threshold: 0.25,          // 25% visible before playing
-  rootMargin: '0px 0px'     // tweak if you want earlier start
-});
-clips.forEach(v => io.observe(v));
-
-// One-time user gesture fallback (for Safari/iOS strict autoplay rules)
-const unlock = () => {
-  clips.forEach(v => v.play().catch(() => {}));
-};
-window.addEventListener('pointerdown', unlock, { once: true, passive: true });
-
-// Respect prefers-reduced-motion
-const reduceMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-const applyReduceMotion = e => {
-  if (e.matches) {
-    clips.forEach(v => v.pause());
   }
-};
-reduceMotionQuery.addEventListener('change', applyReduceMotion);
-applyReduceMotion(reduceMotionQuery);
+}, { threshold: visibleFraction });
+
+function updateDesktopVideos() {
+  if (!desktopMedia.matches) {
+    for (const player of desktopPlayers) {
+      viewportObserver.unobserve(player);
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      player.remove();
+    }
+    desktopPlayers.clear();
+    return;
+  }
+
+  if (desktopPlayers.size) return;
+  if (demoDialog?.open) demoDialog.close();
+
+  for (const figure of desktopFigures) {
+    const still = figure.querySelector('img');
+    const player = document.createElement('video');
+    player.className = 'homepage-video';
+    player.controls = true;
+    player.muted = true;
+    player.playsInline = true;
+    player.preload = 'none';
+    player.poster = still.src;
+    player.src = figure.dataset.desktopVideo;
+    player.setAttribute('aria-label', figure.dataset.videoLabel);
+
+    figure.append(player);
+    desktopPlayers.add(player);
+    viewportObserver.observe(player);
+  }
+}
+
+desktopMedia.addEventListener('change', updateDesktopVideos);
+reducedMotion.addEventListener('change', () => {
+  if (!reducedMotion.matches) return;
+  for (const player of desktopPlayers) player.pause();
+});
+updateDesktopVideos();
