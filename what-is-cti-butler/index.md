@@ -43,6 +43,12 @@ That distinction matters. CTI Butler does not aim to be the system where every p
 
 For buyers and technical evaluators, the shortest useful framing is this: CTI Butler is a product for working with major cyber threat intelligence knowledge bases from one place. It gives analysts, detection engineers, and AI agents a consistent way to search, retrieve, export, and operationalise structured CTI data without hopping across multiple sources and formats.
 
+### What is the STIX ID for ATT&CK technique T1001?
+
+[Data Obfuscation (T1001)](https://app.ctibutler.com/knowledgebases/attack-enterprise/attack-pattern--ad255bfe-a9e6-4b52-a258-8d3462abe842) maps to the STIX 2.1 identifier `attack-pattern--ad255bfe-a9e6-4b52-a258-8d3462abe842`. Use the technique ID to find the [MITRE definition](https://attack.mitre.org/techniques/T1001/) and the STIX ID to match the same object across tools.
+
+Open [T1001 in Vulmatch](https://app.vulmatch.com/knowledgebases/attack-enterprise/attack-pattern--ad255bfe-a9e6-4b52-a258-8d3462abe842) and compare the identifiers. Record the ATT&CK release alongside the ID so a colleague can check the same version.
+
 ### Who CTI Butler Is For
 
 - CTI analysts
