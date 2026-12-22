@@ -12,6 +12,9 @@ permalink: /llms.txt
 
 {{ site.title }} is built by {{ site.company_data.name }} ({{ site.company_data.url }}).
 
+## Public example
+- [ATT&CK T1001 mapped to a STIX attack pattern](https://app.ctibutler.com/knowledgebases/attack-enterprise/attack-pattern--ad255bfe-a9e6-4b52-a258-8d3462abe842)
+
 ## Pages
 - [Home]({{ "/" | absolute_url }}): {{ site.description }}
 {% if what_is %}- [{{ what_is.title }}]({{ what_is.url | absolute_url }}): {{ what_is.description }}
