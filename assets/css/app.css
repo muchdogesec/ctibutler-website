@@ -318,3 +318,58 @@ header .site-nav a:focus-visible {
     padding-inline: 8px;
   }
 }
+
+header .site-nav.compact-nav .nav-link:not(.highlight) {
+  color: var(--product-field-ink);
+}
+
+header .site-nav.compact-nav .nav-link.highlight {
+  background: var(--primary-fill);
+  color: var(--primary-ink);
+  border: 0;
+  border-radius: 8px;
+}
+
+header .site-nav .nav-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+header .site-nav.compact-nav {
+  position: static;
+  width: auto;
+  padding: 0;
+  margin-left: auto;
+}
+
+header .container:has(.compact-nav) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+header .site-nav.compact-nav .nav-toggle {
+  display: none;
+}
+
+header .compact-nav #nav-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+header .compact-nav .nav-link {
+  transition: color .2s, background-color .2s;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 clamp(8px, 2vw, 16px);
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  header { padding: 10px 0; }
+  .page:has(.plans) { padding-top: 32px; }
+  .page:has(.plans) .subtext { font-size: 1rem; }
+}

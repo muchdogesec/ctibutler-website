@@ -93,3 +93,47 @@
 
 	}
 }
+
+.plan-picker { display: none; }
+
+@media (max-width: 767px) {
+	.plan-picker:not([hidden]) {
+		display: flex;
+		margin-bottom: .75rem;
+		border-bottom: 1px solid #c1ccd8;
+
+		button {
+			flex: 1;
+			min-height: 44px;
+			background: transparent;
+			color: #40445a;
+			border: none;
+			border-bottom: 3px solid transparent;
+			padding: 0;
+
+			&[aria-pressed="true"] {
+				border-color: $brand-color;
+				font-weight: bold;
+				color: #10101c;
+			}
+		}
+	}
+
+	.plans.with-picker {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: contain;
+		padding: 0 0 1rem;
+
+		.plan {
+			flex: 0 0 100%;
+			min-width: 0;
+			margin: 0;
+			scroll-snap-align: start;
+			overflow-wrap: anywhere;
+
+			li:not(.pricing-cta) { padding: .75rem .5rem; }
+		}
+	}
+}
