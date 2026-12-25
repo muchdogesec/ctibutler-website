@@ -1,4 +1,4 @@
-<nav class="site-nav">
+<nav class="site-nav{% if site.data.navigation.size <= 2 %} compact-nav{% endif %}">
 	<a class="nav-toggle" id="open-nav" href="#" aria-label="Menu" aria-expanded="false" aria-controls="nav-list">&#9776;</a>
 	<ul class="main-nav" id="nav-list">
 		{% for link in site.data.navigation %}
