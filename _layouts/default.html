@@ -8,10 +8,10 @@
 		{% include meta-tags.html %}
 		{% include structured-data.html %}
 
-		<link rel="stylesheet" type="text/css" href="/assets/css/screen.css">
+		<link rel="stylesheet" type="text/css" href="/assets/css/screen.css?v={{ site.time | date: '%s' }}">
 		<link rel="stylesheet" type="text/css" href="/assets/css/bootstrap.min.css">
 		<link rel="stylesheet" type="text/css" href="/assets/css/cookieconsent.min.css" />
-		<link rel="stylesheet" type="text/css" href="/assets/css/app.css">
+		<link rel="stylesheet" type="text/css" href="/assets/css/app.css?v={{ site.time | date: '%s' }}">
 
 		<meta name="brand-kit-version" content="{{ site.data.brand.version }}">
 		{% include favicon.html %}
