@@ -94,6 +94,85 @@
 	}
 }
 
+.pricing-periods {
+	min-width: 0;
+	margin: 0 0 1.5rem;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: .5rem;
+		font-weight: 700;
+	}
+}
+
+.period-switch {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	max-width: 16rem;
+	padding: 4px;
+	border-radius: 2rem;
+	background: #edf0f5;
+	color: #10101c;
+
+	&::before {
+		content: "";
+		grid-area: 1 / 1;
+		background: #005bbd;
+		border-radius: inherit;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition: transform .2s ease;
+		}
+	}
+
+	&:has([value="year"]:checked)::before { transform: translateX(100%); }
+
+	label {
+		position: relative;
+		grid-row: 1;
+		display: grid;
+		place-items: center;
+		min-height: 44px;
+		margin: 0;
+		border-radius: inherit;
+		cursor: pointer;
+
+		&:first-child { grid-column: 1; }
+		&:has(:checked) {
+			color: white;
+			font-weight: 700;
+
+			@media (forced-colors: active) {
+				text-decoration: underline;
+			}
+		}
+
+		&:has(:focus-visible) { outline: 3px solid #232339; }
+	}
+
+	input {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+}
+
+.pricing-periods { display: none; }
+
+@supports selector(:has(*)) {
+	.pricing-periods { display: block; }
+
+	.pricing-periods:has([value="year"]:checked) ~ .plans [data-period="month"],
+	.pricing-periods:has([value="month"]:checked) ~ .plans [data-period="year"] {
+		display: none;
+	}
+}
+
 .plan-picker { display: none; }
 
 @media (max-width: 767px) {

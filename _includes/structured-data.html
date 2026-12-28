@@ -48,8 +48,7 @@
   {%- if pricing_page.pricing_table %}
   "offers": [
     {%- for plan in pricing_page.pricing_table -%}
-    {%- assign price = nil -%}
-    {%- for f in plan.features -%}{%- assign t = f.text | strip -%}{%- if t contains "$" -%}{%- assign price = t | remove: "$" | remove: "," -%}{%- endif -%}{%- endfor %}
+    {%- assign price = plan.annual_charge | divided_by: 12.0 | round: 2 -%}
     {
       "@type": "Offer",
       "name": {{ plan.name | jsonify }},
