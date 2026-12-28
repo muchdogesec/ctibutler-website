@@ -1,0 +1,27 @@
+name: Product homepage parity
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: muchdogesec/ctibutler-website
+          ref: 02437f20fa0405ab4c373fb367e6dd555e09512f
+          path: .reference
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /assets/css/app.css
+            /assets/js/product-videos.js
+      - run: python3 .github/homepage_parity.py .reference
