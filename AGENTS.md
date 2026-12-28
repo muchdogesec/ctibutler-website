@@ -10,8 +10,13 @@ for logo files, colour tokens, and product names.
 ## Product website template
 
 Follow the [shared www template guidance](https://github.com/muchdogesec/agent-guidance/blob/main/docs/brand/visual-identity.md#product-website-template).
-Keep all five product homepages in sync. Run
-`python3 .github/homepage_parity.py /path/to/approved/ctibutler-website`
-with the reference revision in `.github/workflows/homepage-parity.yml`.
-For a coordinated redesign, test all five against the proposed CTI Butler
-checkout, then update the reference on every site together.
+Keep shared layouts, components, styling and interactions aligned across all five
+sites. Keep product-specific content, branding, integrations and offers intact.
+
+Run `python3 .github/site_parity.py /path/to/ctibutler-website` against the
+CTI Butler revision pinned in `.github/workflows/site-parity.yml`. Build with
+`bundle exec jekyll build`, then run `node .github/rendered_parity.cjs` with
+Chrome installed and playwright-core on NODE_PATH as in the workflow. Add a
+browser check for each new page type. For a shared change, test all five sites
+against the proposed CTI Butler template and update the pin together. Keep the
+reference commit reachable from CTI Butler main.
