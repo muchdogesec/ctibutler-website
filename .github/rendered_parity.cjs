@@ -30,10 +30,56 @@ async function check(page, route, width) {
   const destinations = await links.evaluateAll(nodes => nodes.map(a => a.href));
   assert.deepEqual(destinations, ['/ai-agents/', '/pricing/', invite ? '/register-interest/' :
     'https://' + host.replace('www.', 'app.')].map(url => new URL(url, page.url()).href));
+  const menu = page.locator('header button#open-nav[aria-controls="nav-list"]');
+  const mobile = width < 768;
+  assert.equal(await menu.isVisible(), mobile, 'Menu button breakpoint');
+  if (mobile) {
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    assert(await page.locator('#nav-list').isHidden(), 'Mobile menu must start closed');
+    await menu.click();
+    assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+  }
   for (const link of await links.all()) assert(await link.isVisible(), 'Hidden navigation link');
+  assert(await page.locator('#nav-list > li').evaluateAll(items =>
+    items.every(item => getComputedStyle(item).listStyleType === 'none')), 'Navigation bullet markers');
+  if (mobile) {
+    await links.first().focus();
+    await page.keyboard.press('Escape');
+    assert(await page.locator('#nav-list').isHidden(), 'Escape should close the menu');
+    assert(await menu.evaluate(el => document.activeElement === el), 'Missing focus return');
+  }
   await one('footer .footer-meta .copyright');
   assert.equal(await page.locator('footer .footer-columns > .footer-column').count(), 2);
   if (route === '/') {
+    const collections = {
+      'www.obstracts.com': ['/posts', '/feeds'],
+      'www.stixify.com': ['/reports', '/dossiers'],
+      'www.ctibutler.com': ['/search'],
+      'www.vulmatch.com': ['/vulnerabilities', '/cnas'],
+      'www.siemrules.com': [],
+    };
+    const resources = page.locator('footer .footer-column').filter({hasText: 'Resources'});
+    const appUrls = await resources.locator('a[href^="https://app."]').evaluateAll(items => items.map(a => a.href));
+    assert.deepEqual(appUrls, collections[host].map(path => 'https://' + host.replace('www.', 'app.') + path),
+      'Footer resources should point to public collections');
+    const buttons = page.locator('.homepage-hero .homepage-primary, .bottom-cta .homepage-primary');
+    assert.equal(await buttons.count(), 2);
+    for (const button of await buttons.all()) {
+      assert(await button.evaluate(el => {
+        const style = getComputedStyle(el);
+        const box = el.getBoundingClientRect();
+        return box.height >= 44 && box.left >= 0 && box.right <= innerWidth &&
+          style.backgroundColor !== 'rgba(0, 0, 0, 0)' && style.backgroundColor !== style.color;
+      }), 'Primary actions must stay filled, tappable buttons');
+    }
+    if (mobile) {
+      assert(await page.locator('.homepage-hero-preview img').evaluate(img => {
+        const box = img.getBoundingClientRect();
+        return img.naturalWidth > 0 && box.width > 0 && box.left >= 0 && box.right <= innerWidth &&
+          box.width <= img.closest('figure').clientWidth + 1;
+      }), 'Hero image must fit the available space');
+      assert(await page.locator('.homepage-demo').isVisible());
+    }
     const rows = page.locator('.homepage-hero-grid, .homepage-features > section > .flex');
     const positions = await rows.evaluateAll(items => items.map(row => {
       const copy = row.firstElementChild.getBoundingClientRect();

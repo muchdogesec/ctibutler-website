@@ -15,6 +15,9 @@
 
 - heading: Resources
   links:
+    - name: Knowledgebase search
+      link: https://app.ctibutler.com/search
+      new_window: false
     - name: Blog
       link: https://www.dogesec.com/blog
       new_window: true

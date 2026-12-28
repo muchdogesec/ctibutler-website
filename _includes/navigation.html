@@ -1,5 +1,10 @@
 <nav aria-label="Primary" class="site-nav{% if site.data.navigation.size <= 3 %} compact-nav{% endif %}">
-	<a class="nav-toggle" id="open-nav" href="#" aria-label="Menu" aria-expanded="false" aria-controls="nav-list">&#9776;</a>
+	<button type="button" class="nav-toggle" id="open-nav" aria-label="Menu" aria-expanded="false" aria-controls="nav-list" hidden>
+		<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<path d="M3 5h18M3 12h18M3 19h18"/>
+			<path d="M5 5l14 14M5 19L19 5"/>
+		</svg>
+	</button>
 	<ul class="main-nav" id="nav-list">
 		{% for link in site.data.navigation %}
 			{% assign is_active = false %}
