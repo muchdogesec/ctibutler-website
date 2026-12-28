@@ -1,3 +1,7 @@
+- name: AI Agents
+  link: /ai-agents/
+  new_window: false
+  highlight: false
 - name: Pricing
   link: /pricing/
   new_window: false
