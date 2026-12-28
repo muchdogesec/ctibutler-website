@@ -8,6 +8,8 @@ sitemap: true
 excluded_in_search: false
 pricing_table:
   - name: Analyst
+    annual_charge: 288
+    monthly_charge: 29
     color: "#328fef"
     features:
       - text: 1 Team Member
@@ -32,14 +34,12 @@ pricing_table:
         highlight: false
       - text: <del>MCP for AI Agents</del>
         highlight: false
-      - text: $24
-        highlight: true
-      - text: /month
-        highlight: false
     call_to_action:
       link: https://app.ctibutler.com
       text: Start 7 Day Trial
   - name: Enterprise
+    annual_charge: 348
+    monthly_charge: 35
     color: "#0073ec"
     features:
       - text: 10 Team Members
@@ -64,10 +64,6 @@ pricing_table:
         highlight: false
       - text: MCP for AI Agents
         highlight: false
-      - text: $29
-        highlight: true
-      - text: /month
-        highlight: false
     call_to_action:
       link: https://app.ctibutler.com
       text: Start 7 Day Trial
@@ -75,7 +71,7 @@ pricing_table:
 faq:
 
   - question: Do I have to commit to a 12 month subscription?
-    answer: No. You can subscribe on a month-by-month basis. The prices shown above are based on a 12 month subscription.
+    answer: No. Choose Monthly to pay each month or Yearly to pay for 12 months upfront.
   - question: How does cancellation work?
     answer: You can cancel your plan at any time inside the app (you don't need to contact us!). Once cancelled your account will remain active until the next billing period.
   - question: Do you offer trials longer than 7 days?
@@ -90,6 +86,16 @@ faq:
     answer: Whether it is a question about using the product or anything else, <a target="_blank" href="https://support.dogesec.com/">open a ticket on our support portal</a> and the team will get back to you.
 
 ---
+{% assign monthly_plans = page.pricing_table | where_exp: "plan", "plan.monthly_charge != nil" %}
+{% if monthly_plans.size == page.pricing_table.size %}
+  <fieldset class="pricing-periods">
+    <legend>Billing period</legend>
+    <div class="period-switch">
+      <label><input type="radio" name="billing-period" value="month">Monthly</label>
+      <label><input type="radio" name="billing-period" value="year" checked>Yearly</label>
+    </div>
+  </fieldset>
+{% endif %}
 <div class="plans">
   {% for plan in page.pricing_table %}
     <ul class="plan">
@@ -99,6 +105,21 @@ faq:
       {% for feature in plan.features %}
         <li {% if feature.highlight %} class="highlighted"{% endif %}>{{ feature.text }}</li>
       {% endfor %}
+      {% if plan.monthly_charge %}
+        <li data-period="month" class="highlighted">${{ plan.monthly_charge }}/month</li>
+        <li data-period="month">Billed monthly</li>
+      {% endif %}
+      {% assign rate = plan.annual_charge | divided_by: 12.0 | round: 2 %}
+      {% assign whole = rate | floor %}
+      <li data-period="year" class="highlighted">${% if rate == whole %}{{ whole }}{% else %}{{ rate }}{% endif %}/month</li>
+      <li data-period="year">Billed ${{ plan.annual_charge }} yearly
+        {% if plan.monthly_charge %}
+          {% assign savings = plan.monthly_charge | times: 12 | minus: plan.annual_charge %}
+          {% if savings > 0 %}
+            <br><strong>Save ${{ savings }} a year ({{ savings | times: 100.0 | divided_by: plan.monthly_charge | divided_by: 12 | round }}%)</strong> compared with ${{ plan.monthly_charge }}/month billed monthly.
+          {% endif %}
+        {% endif %}
+      </li>
 
       {% if plan.call_to_action %}
         <li class="pricing-cta"><div class="button"><a href="{{ plan.call_to_action.link }}">{{ plan.call_to_action.text }} &rarr;</a></div></li>
