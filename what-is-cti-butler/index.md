@@ -1,4 +1,5 @@
 ---
+layout: page
 title: What Is CTI Butler?
 description: CTI Butler gives analysts, engineers and AI agents access to major cyber threat intelligence knowledge bases through search, APIs and interoperable outputs.
 author: dogesec

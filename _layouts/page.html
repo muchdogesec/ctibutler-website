@@ -1,13 +1,14 @@
 ---
 layout: default
 ---
-{% assign is_resource_page = false %}
-{% if page.url == '/what-is-cti-butler/' %}
-	{% assign is_resource_page = true %}
-{% endif %}
+{%- assign section_class = "" -%}
+{%- if page.url contains '/what-is-' or page.url contains '/guides/' -%}
+	{%- assign section_class = " resource-page" -%}
+{%- endif -%}
 <div class="content">
-	<section class="page{% if is_resource_page %} resource-page{% endif %}">
+	<section class="page{{ section_class }}">
 		<div class="container {% if page.full_width %}max-container{% endif %}">
+			{%- assign hero_src = page.featured_image -%}
 			{% if page.heading %}
 				<h1 class="page-title">{{ page.heading }}</h1>
 			{% elsif page.title and page.layout != 'archive' %}
@@ -16,22 +17,23 @@ layout: default
 			{% if page.description %}
 				<p class="subtext">{{ page.description }}</p>
 			{% endif %}
-			{% if page.featured_image %}
-				<div class="page-hero-image">
-					<img src="{{ page.featured_image }}" alt="{{ page.title }}" />
-				</div>
+			{% if page.published_at %}
+				<p class="subtext">Published <time datetime="{{ page.published_at | escape }}">{{ page.published_at | date: "%B %-d, %Y" }}</time></p>
 			{% endif %}
+			{%- if hero_src %}
+			<div class="page-hero-image">
+				<img
+					src="{% include relative-src.html src=hero_src %}"
+					alt="{{ page.title | escape }}"
+					title="{{ page.title | escape }}"
+					loading="eager"
+					decoding="async"
+					class="img-fluid"
+				/>
+			</div>
+			{%- endif %}
 			{{ content }}
-			{% if page.related_links %}
-				<div class="related-links">
-					<h3>Related Links</h3>
-					<ul>
-						{% for link in page.related_links %}
-							<li><a href="{{ link.url }}"{% if link.new_window %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.title }}</a></li>
-						{% endfor %}
-					</ul>
-				</div>
-			{% endif %}
+			{% include related-links.html %}
 		</div>
 	</section>
 </div>

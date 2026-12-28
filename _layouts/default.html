@@ -13,9 +13,9 @@
 		<link rel="stylesheet" type="text/css" href="/assets/css/cookieconsent.min.css" />
 		<link rel="stylesheet" type="text/css" href="/assets/css/app.css">
 
-		<meta name="brand-kit-version" content="1.1.0">
+		<meta name="brand-kit-version" content="{{ site.data.brand.version }}">
 		{% include favicon.html %}
-		
+
 		<script>
 		window.addEventListener("load", function(){
 		window.cookieconsent.initialise({
@@ -41,7 +41,7 @@
 	<body>
 		<header>
 			<div class="container">
-				<div class="company-name"><a href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/images/global/ctibutler-logo.svg?v=1.1.0" alt="CTI Butler home" width="496" height="124" /></a></div>
+				<div class="company-name"><a href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/assets/images/global/{{ site.data.brand.logo }}?v={{ site.data.brand.version }}" alt="{{ site.title | escape }} home" width="{{ site.data.brand.logo_width }}" height="124" /></a></div>
 				{% include navigation.html %}
 			</div>
 		</header>
@@ -54,7 +54,7 @@
 						<h2>{{ column.heading }}</h2>
 						<ul class="footer-links">
 							{% for link in column.links %}
-								<li><a {% if link.new_window %}target="_blank"{% endif %} href="{% include relative-src.html src=link.link %}">
+								<li><a {% if link.new_window %}target="_blank" rel="noopener noreferrer"{% endif %} href="{% include relative-src.html src=link.link %}">
 									{{ link.name }}</a></li>
 							{% endfor %}
 						</ul>
@@ -62,7 +62,7 @@
 					{% endfor %}
 				</div>
 				<div class="footer-meta">
-					<p class="copyright">&copy; {{ site.time | date: '%Y' }} <a href="https://www.dogesec.com/" target="_blank">Do Only Good Everyday Security</a></p>
+					<p class="copyright">&copy; {{ site.time | date: '%Y' }} <a href="https://www.dogesec.com/" target="_blank" rel="noopener noreferrer">Do Only Good Everyday Security</a></p>
 					{% include social-links.html %}
 				</div>
 			</div>

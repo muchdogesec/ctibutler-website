@@ -1,4 +1,4 @@
-<nav class="site-nav{% if site.data.navigation.size <= 3 %} compact-nav{% endif %}">
+<nav aria-label="Primary" class="site-nav{% if site.data.navigation.size <= 3 %} compact-nav{% endif %}">
 	<a class="nav-toggle" id="open-nav" href="#" aria-label="Menu" aria-expanded="false" aria-controls="nav-list">&#9776;</a>
 	<ul class="main-nav" id="nav-list">
 		{% for link in site.data.navigation %}
@@ -17,7 +17,7 @@
 			{% endif %}
 			<li class="nav-item{% if link.children %} has-children{% endif %}{% if link.highlight %} highlight-item{% endif %}{% if is_active %} active{% endif %}">
 				<div class="nav-link-row">
-					<a href="{% include relative-src.html src=link.link %}" class="nav-link{% if link.highlight %} highlight{% endif %}" {% if link.new_window %}target="_blank"{% endif %}>{{ link.name }}</a>
+					<a href="{% include relative-src.html src=link.link %}" {% if link.link == page.url %}aria-current="page" {% endif %}class="nav-link{% if link.highlight %} highlight{% endif %}" {% if link.new_window %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.name }}</a>
 					{% if link.children %}
 						<button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Toggle {{ link.name }} submenu">
 							<span></span>
@@ -28,7 +28,7 @@
 					<ul class="submenu">
 						{% for child in link.children %}
 							<li class="{% if child.link == page.url %}active{% endif %}">
-								<a href="{% include relative-src.html src=child.link %}" {% if child.new_window %}target="_blank"{% endif %}>{{ child.name }}</a>
+								<a href="{% include relative-src.html src=child.link %}" {% if child.new_window %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.name }}</a>
 							</li>
 						{% endfor %}
 					</ul>

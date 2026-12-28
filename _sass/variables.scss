@@ -2,6 +2,9 @@ $brand-color: #0073ec;
 $secondary-brand-color: #0073ec;
 $middle-gradient-color: mix($brand-color, $secondary-brand-color, 95%);
 
+$pricing-fill: #005bbd;
+$pricing-ink: #fff;
+
 // Breakpoints
 $tablet: "(min-width: 450px)";
 $mid-point: "(min-width: 620px)";

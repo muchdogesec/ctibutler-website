@@ -373,3 +373,14 @@ header .compact-nav .nav-link {
   .page:has(.plans) { padding-top: 32px; }
   .page:has(.plans) .subtext { font-size: 1rem; }
 }
+
+@media (max-width: 479px) {
+  header .container:has(.compact-nav) { padding-inline: 10px; }
+  header .company-name img { height: 24px; }
+  header .compact-nav .nav-link { padding: 0 3px; font-size: .75rem; }
+}
+
+@media (max-width: 374px) {
+  header .container:has(.compact-nav) { flex-direction: column; }
+  header .site-nav.compact-nav { margin-left: 0; }
+}

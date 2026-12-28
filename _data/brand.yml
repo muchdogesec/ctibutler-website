@@ -1,0 +1,4 @@
+version: "1.1.0"
+logo: ctibutler-logo.svg
+logo_width: 496
+accent: "#0073ec"

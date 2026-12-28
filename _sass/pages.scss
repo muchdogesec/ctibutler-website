@@ -26,6 +26,8 @@
 }
 
 .page.resource-page {
+	overflow-wrap: anywhere;
+
 	p,
 	address,
 	li {
@@ -87,7 +89,7 @@
 		padding: 18px 22px;
 		margin-bottom: 16px;
 		background: #f5f7fb;
-		border: 1px solid rgba(50, 143, 239, .12);
+		border: 1px solid rgba($brand-color, .12);
 		border-radius: 16px;
 	}
 

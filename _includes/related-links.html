@@ -1,0 +1,10 @@
+{% if page.related_links and page.related_links.size > 0 %}
+<div class="related-links">
+	<h3>Related Links</h3>
+	<ul>
+		{% for link in page.related_links %}
+			<li><a href="{% include relative-src.html src=link.url %}"{% if link.new_window %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.title | default: link.name }}</a></li>
+		{% endfor %}
+	</ul>
+</div>
+{% endif %}
