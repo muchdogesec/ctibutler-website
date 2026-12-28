@@ -34,8 +34,9 @@
 			padding: .65rem .5rem;
 			border: 0;
 			border-radius: .5rem;
-			color: white;
-			background: #005bbd;
+			color: $pricing-ink;
+			background: $pricing-fill;
+			gap: .3em;
 			font-weight: 700;
 			line-height: 1.3;
 			text-align: center;
@@ -65,7 +66,7 @@
 			h3 {
 				padding: 0;
 				margin: 0;
-				color: #fff;
+				color: $pricing-ink;
 				font-weight: normal;
 			}
 		}
@@ -94,6 +95,14 @@
 	}
 }
 
+.catalogue-interval {
+	margin: 1.5rem 0;
+
+	.catalogue-plan-name {
+		background: $pricing-fill;
+	}
+}
+
 .pricing-periods {
 	min-width: 0;
 	margin: 0 0 1.5rem;
@@ -118,7 +127,7 @@
 	&::before {
 		content: "";
 		grid-area: 1 / 1;
-		background: #005bbd;
+		background: $pricing-fill;
 		border-radius: inherit;
 		box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
 
@@ -127,6 +136,12 @@
 		}
 	}
 
+	&:has([value="lifetime"]) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		max-width: 24rem;
+	}
+
+	&:has([value="lifetime"]:checked)::before { transform: translateX(200%); }
 	&:has([value="year"]:checked)::before { transform: translateX(100%); }
 
 	label {
@@ -141,7 +156,7 @@
 
 		&:first-child { grid-column: 1; }
 		&:has(:checked) {
-			color: white;
+			color: $pricing-ink;
 			font-weight: 700;
 
 			@media (forced-colors: active) {
@@ -167,9 +182,22 @@
 @supports selector(:has(*)) {
 	.pricing-periods { display: block; }
 
+	.pricing-periods:has([value="lifetime"]:checked) ~ .plan-picker,
+	.pricing-periods:has([value="lifetime"]:checked) ~ .plans .plan:not(:has([data-period="lifetime"])),
+	.pricing-periods:has([value="lifetime"]:checked) ~ .plans [data-period]:not([data-period="lifetime"]),
+	.pricing-periods:has([value="year"]:checked, [value="month"]:checked) ~ .plans [data-period="lifetime"],
+	.pricing-periods:has([value="year"]:checked) ~ [data-period="month"],
+	.pricing-periods:has([value="month"]:checked) ~ [data-period="year"],
 	.pricing-periods:has([value="year"]:checked) ~ .plans [data-period="month"],
 	.pricing-periods:has([value="month"]:checked) ~ .plans [data-period="year"] {
 		display: none;
+	}
+}
+
+@media #{$desktop} {
+	.pricing-periods:has([value="lifetime"]:checked) ~ .plans {
+		max-width: 26rem;
+		margin-inline: auto;
 	}
 }
 

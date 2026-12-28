@@ -27,3 +27,11 @@ document.querySelectorAll(".plans").forEach(cards => {
     buttons.forEach((button, index) => button.setAttribute("aria-pressed", index === current));
   });
 });
+
+// Format high-value multi-year prices without rounding monthly equivalents.
+const usd = new Intl.NumberFormat("en", {
+  style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2,
+});
+for (const amount of document.querySelectorAll(".plans [data-price]")) {
+  amount.textContent = usd.format(Number(amount.dataset.price));
+}
