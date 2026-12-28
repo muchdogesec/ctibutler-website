@@ -33,7 +33,19 @@ async function check(page, route, width) {
   for (const link of await links.all()) assert(await link.isVisible(), 'Hidden navigation link');
   await one('footer .footer-meta .copyright');
   assert.equal(await page.locator('footer .footer-columns > .footer-column').count(), 2);
-  if (route === '/') return;
+  if (route === '/') {
+    const rows = page.locator('.homepage-hero-grid, .homepage-features > section > .flex');
+    const positions = await rows.evaluateAll(items => items.map(row => {
+      const copy = row.firstElementChild.getBoundingClientRect();
+      const media = row.querySelector('figure').getBoundingClientRect();
+      if (media.top >= copy.bottom - 1) return 'below';
+      return media.left >= copy.right - 1 ? 'right' : media.right <= copy.left + 1 ? 'left' : 'overlap';
+    }));
+    assert(positions.length > 1, 'Missing homepage feature rows');
+    assert.deepEqual(positions, positions.map((_, i) => width < 768 ? 'below' : i % 2 ? 'left' : 'right'),
+      'Homepage media should alternate from the hero on desktop and follow the copy on mobile');
+    return;
+  }
   if (route === '/ai-agents/') {
     await one('main.agents > h1 + p.lead');
     await one('link[href="/assets/css/agents.css"]');
