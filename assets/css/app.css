@@ -276,17 +276,6 @@ header .site-nav a:focus-visible {
   }
 }
 
-@media (max-width: 619px) {
-  header .site-nav .nav-toggle {
-    display: grid;
-    place-items: center;
-    top: -6px;
-    right: 10px;
-    width: 44px;
-    height: 44px;
-  }
-}
-
 @media (width < 768px) {
   .cc-window.cc-banner.cc-static {
     padding: 9px 14px;
@@ -349,11 +338,10 @@ header .container:has(.compact-nav) {
   gap: 6px;
 }
 
-header .site-nav.compact-nav .nav-toggle {
-  display: none;
-}
-
 header .compact-nav #nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -374,13 +362,41 @@ header .compact-nav .nav-link {
   .page:has(.plans) .subtext { font-size: 1rem; }
 }
 
-@media (max-width: 479px) {
-  header .container:has(.compact-nav) { padding-inline: 10px; }
-  header .company-name img { height: 24px; }
-  header .compact-nav .nav-link { padding: 0 3px; font-size: .75rem; }
-}
+@media (width < 768px) {
+  header .container:has(.site-nav) {
+    display: block;
+    position: relative;
+  }
 
-@media (max-width: 374px) {
-  header .container:has(.compact-nav) { flex-direction: column; }
-  header .site-nav.compact-nav { margin-left: 0; }
+  header .company-name {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  header .site-nav .nav-toggle:not([hidden]) {
+    position: absolute;
+    top: 0;
+    right: 15px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  header .site-nav #nav-list {
+    display: block;
+    padding-top: 8px;
+  }
+
+  header .site-nav .nav-toggle:not([hidden])[aria-expanded="false"] + #nav-list {
+    display: none;
+  }
+
+  header .site-nav .nav-link {
+    flex: 1;
+    justify-content: center;
+    font-size: 1rem;
+  }
 }

@@ -3,7 +3,7 @@
 	font-size: .8em;
 	width: 100%;
 
-	@media #{$mid-point} {
+	@media #{$desktop} {
 		text-align: right;
 		position: absolute;
 		top: 13px;
@@ -12,21 +12,20 @@
 	}
 
 	.nav-toggle {
-		display: inline;
-		position: absolute;
-		right: 10px;
-		top: -22px;
-		font-size: 1.9em;
+		display: none;
 		border: 0;
-		color: rgba(255,255,255,.85);
+		border-radius: 8px;
+		background: transparent;
+		cursor: pointer;
 
-		@media #{$mid-point} {
-			display: none;
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
 		}
 
-		&:hover {
-			border: 0;
-			color: #fff;
+		&[aria-expanded="false"] path:last-child,
+		&[aria-expanded="true"] path:first-child {
+			display: none;
 		}
 	}
 
@@ -34,17 +33,14 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: none;
-
-		@media #{$mid-point} {
-			display: block;
-		}
+		display: block;
 	}
 
 	.nav-item {
 		position: relative;
+		list-style: none;
 
-		@media #{$mid-point} {
+		@media #{$desktop} {
 			display: inline-block;
 		}
 	}
@@ -66,7 +62,7 @@
 		border-bottom: 1px solid rgba(255,255,255,0);
 		margin: 0 3px;
 
-		@media #{$mid-point} {
+		@media #{$desktop} {
 			display: inline;
 			padding: 10px;
 		}
@@ -94,7 +90,7 @@
 			transition: transform .2s ease-in-out;
 		}
 
-		@media #{$mid-point} {
+		@media #{$desktop} {
 			display: inline-flex;
 			align-items: center;
 			padding: 10px 4px 10px 0;
@@ -107,7 +103,7 @@
 		padding: 10px 0;
 		display: none;
 
-		@media #{$mid-point} {
+		@media #{$desktop} {
 			position: absolute;
 			top: calc(100% + 2px);
 			left: 0;
@@ -148,7 +144,7 @@
 		transform: rotate(-135deg);
 	}
 
-	@media #{$mid-point} {
+	@media #{$desktop} {
 		.nav-item.has-children:hover > .submenu,
 		.nav-item.has-children:focus-within > .submenu,
 		.nav-item.submenu-open > .submenu {
@@ -168,12 +164,6 @@
 }
 
 .nav-open .site-nav {
-	border-bottom: 1px dotted rgba(255, 255, 255, .2);
-	padding: 10px 0;
-
-	.main-nav {
-		display: block;
-	}
 
 	.nav-item {
 		padding: 2px 0;
