@@ -20,3 +20,14 @@ Chrome installed and playwright-core on NODE_PATH as in the workflow. Add a
 browser check for each new page type. For a shared change, test all five sites
 against the proposed CTI Butler template and update the pin together. Keep the
 reference commit reachable from CTI Butler main.
+
+## AI agent examples on product websites
+
+When changing an app tool, REST operation, connector, setup prompt, permission
+or plan, compare the app and its www /ai-agents/ examples in the same task.
+Check website edits against the released app too. Follow the latest
+[product integration release steps](https://github.com/muchdogesec/agent-guidance/blob/main/docs/platform/product-integrations.md)
+in the canonical agent-guidance checkout. Review the five tasks, access notes
+and prompts, regenerate the page and run sync and browser checks. Ship and
+verify both sides together on authorised releases. Never advertise unreleased
+actions. Apply shared picker changes to all six product websites.
