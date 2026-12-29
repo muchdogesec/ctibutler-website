@@ -49,19 +49,28 @@ async function check(page, route, width) {
     assert(await menu.evaluate(el => document.activeElement === el), 'Missing focus return');
   }
   await one('footer .footer-meta .copyright');
-  assert.equal(await page.locator('footer .footer-columns > .footer-column').count(), 2);
+  const columns = page.locator('footer .footer-columns > .footer-column');
+  assert.deepEqual(await columns.locator('h2').allTextContents(), ['About', 'Resources', 'App']);
+  const resources = columns.nth(1).locator('a');
+  assert.deepEqual(await resources.evaluateAll(items => items.map(a => a.textContent.trim())),
+    ['Blog', 'Demos', 'GitHub', 'Support']);
+  const app = columns.last().locator('a');
+  const appHost = 'https://' + host.replace('www.', 'app.');
+  const collections = {
+    'www.obstracts.com': ['/posts', '/feeds'],
+    'www.stixify.com': ['/reports', '/dossiers'],
+    'www.ctibutler.com': ['/search'],
+    'www.vulmatch.com': ['/vulnerabilities', '/cnas'],
+  };
+  const destinationsInApp = invite ? ['/register-interest/', '/ai-agents/'] :
+    [...collections[host], '/', '/'].map(path => appHost + path);
+  assert.deepEqual(await app.evaluateAll(items => items.map(a => a.href)),
+    destinationsInApp.map(url => new URL(url, page.url()).href), 'App links must use public collection or access pages');
+  if (!mobile) {
+    const tops = await columns.evaluateAll(items => items.map(column => column.getBoundingClientRect().top));
+    assert.equal(new Set(tops).size, 1, 'Desktop footer columns must share a row');
+  }
   if (route === '/') {
-    const collections = {
-      'www.obstracts.com': ['/posts', '/feeds'],
-      'www.stixify.com': ['/reports', '/dossiers'],
-      'www.ctibutler.com': ['/search'],
-      'www.vulmatch.com': ['/vulnerabilities', '/cnas'],
-      'www.siemrules.com': [],
-    };
-    const resources = page.locator('footer .footer-column').filter({hasText: 'Resources'});
-    const appUrls = await resources.locator('a[href^="https://app."]').evaluateAll(items => items.map(a => a.href));
-    assert.deepEqual(appUrls, collections[host].map(path => 'https://' + host.replace('www.', 'app.') + path),
-      'Footer resources should point to public collections');
     const buttons = page.locator('.homepage-hero .homepage-primary, .bottom-cta .homepage-primary');
     assert.equal(await buttons.count(), 2);
     for (const button of await buttons.all()) {
