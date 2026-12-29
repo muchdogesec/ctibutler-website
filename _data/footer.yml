@@ -6,18 +6,9 @@
     - name: Pricing
       link: /pricing/
       new_window: false
-    - name: Sign In
-      link: https://app.ctibutler.com
-      new_window: true
-    - name: Sign Up
-      link: https://app.ctibutler.com
-      new_window: true
 
 - heading: Resources
   links:
-    - name: Knowledgebase search
-      link: https://app.ctibutler.com/search
-      new_window: false
     - name: Blog
       link: https://www.dogesec.com/blog
       new_window: true
@@ -29,4 +20,16 @@
       new_window: true
     - name: Support
       link: https://support.dogesec.com/
+      new_window: true
+
+- heading: App
+  links:
+    - name: Knowledgebase search
+      link: https://app.ctibutler.com/search
+      new_window: false
+    - name: Sign In
+      link: https://app.ctibutler.com
+      new_window: true
+    - name: Sign Up
+      link: https://app.ctibutler.com
       new_window: true
