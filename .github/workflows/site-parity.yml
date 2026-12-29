@@ -43,3 +43,4 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/parity" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
           NODE_PATH="$RUNNER_TEMP/parity/node_modules" node .github/rendered_parity.cjs
+          NODE_PATH="$RUNNER_TEMP/parity/node_modules" node .github/check-prompts.cjs
