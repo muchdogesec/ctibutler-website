@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: muchdogesec/ctibutler-website
-          ref: ba12fe7d98b89b7b17e5630fdc86a84e0c753a95
+          ref: 0fe69e7f5aeb232d9e6b7f06a0f1b418c0be30d3
           path: .reference
           persist-credentials: false
           sparse-checkout-cone-mode: false
